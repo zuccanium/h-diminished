@@ -8,7 +8,7 @@ function values<T extends object>(obj: T) {
     return Object.values(obj) as T[any][];
 }
 
-enum TOKEN_TYPE {
+export enum TOKEN_TYPE {
     IDENTIFIER,
     OPERATOR,
     LITERAL,
@@ -18,7 +18,7 @@ enum TOKEN_TYPE {
 
 //SEPERATORS ARE DIFFERENT
 
-function tokenize(code: string): (TOKEN_TYPE | number | string)[] {
+export function tokenize(code: string): (TOKEN_TYPE | number | string)[] {
     let startTime = performance.now();
 
     let cursor = 0;
@@ -476,7 +476,7 @@ class MethodDeclaration {
     }
 }
 
-class CompilationUnit {
+export class CompilationUnit {
     classes: ClassDeclaration[];
 
     constructor(...classes: ClassDeclaration[]) {
@@ -485,6 +485,10 @@ class CompilationUnit {
 }
 
 var consoleLog = console.log;
+
+export function setConsoleLog(logger: (...stuffs: any) => void) {
+    consoleLog = logger;
+}
 
 function stringifyILClass(c: ILClass) {
     let seen: any[] = [];
@@ -669,7 +673,7 @@ function lexicalDataToExpression(code: (TOKEN_TYPE | number | string)[]): Expres
     let offset = 0;
 
     //console.log("c")
-    printAnalysis(code);
+    // printAnalysis(code);
 
     while(true) {
         let parsed = parseSide(code, offset);
@@ -1048,7 +1052,7 @@ function lexicalDataToClass(tokens: (TOKEN_TYPE | number | string)[], start: num
     return class_;
 }
 
-function lexicalDataToCompilationUnit(tokens: (TOKEN_TYPE | number | string)[]): CompilationUnit {
+export function lexicalDataToCompilationUnit(tokens: (TOKEN_TYPE | number | string)[]): CompilationUnit {
     let unit = new CompilationUnit();
 
     let offset = 0;
@@ -1384,7 +1388,7 @@ function blockToIL(block: Block, method: ILMethod, class_: ILClass, code: ILCode
     //return method;
 }
 
-function compilationUnitToIL(compilationUnit: CompilationUnit): ILCode {
+export function compilationUnitToIL(compilationUnit: CompilationUnit): ILCode {
     var code = new ILCode([int32,int8,string,console_]);
     var offset = code.classes.length;
 
@@ -1742,7 +1746,7 @@ class ILClass {
     }
 }
 
-class ILCode {
+export class ILCode {
     classes: ILClass[];
 
     constructor(classes: ILClass[] = []) {
@@ -2008,7 +2012,7 @@ var mem = new Memory(256);
 // console.log(a.toString(2));
 // console.log(("0".repeat(8) + ((a >> 1) ^ a).toString(2)).slice(-8));
 
-class ILInterpreter {
+export class ILInterpreter {
     code: ILCode;
     staticLocations: Record<string, number>;
     // locals: (ILLocal & {value: any})[] = [];
