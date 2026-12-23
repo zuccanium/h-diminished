@@ -2,7 +2,9 @@
   "compilerOptions": {
     "target": "es2022",
     "lib": ["ES2022", "dom"],
-    "module": "es2022"
+    "module": "es2022",
+
+    "erasableSyntaxOnly": false
   },
   "include": ["compiler.ts"]
 }

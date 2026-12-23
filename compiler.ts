@@ -19,7 +19,7 @@ export enum TOKEN_TYPE {
 //SEPERATORS ARE DIFFERENT
 
 export function tokenize(code: string): (TOKEN_TYPE | number | string)[] {
-    let startTime = performance.now();
+    // let startTime = performance.now();
 
     let cursor = 0;
     let tokens: (TOKEN_TYPE | number | string)[] = []
@@ -230,7 +230,7 @@ class Literal {
         this.value = value;
     }
 
-    getType(method: ILMethod | null, class_: ILClass, code: ILCode): ILType | null {
+    getType(_method: ILMethod | null, _class_: ILClass, code: ILCode): ILType | null {
         return code.typeToClass(
             typeof(this.value) == "number" ? "Int32" :
             typeof(this.value) == "string" ? "String" :
@@ -298,12 +298,12 @@ class TypeSpecifier {
     }
 }
 
-enum PREDEFINED_TYPE {
-    Int,
-    String,
-    Float,
-    Bool
-}
+// enum PREDEFINED_TYPE {
+//     Int,
+//     String,
+//     Float,
+//     Bool
+// }
 
 class LocalDeclaration {
     type: Identifier | TypeSpecifier;
@@ -1302,7 +1302,7 @@ function processThing(condition: Expression | Literal | Identifier, method: ILMe
 }
 
 function blockToIL(block: Block, method: ILMethod, class_: ILClass, code: ILCode) {
-    let startTime = performance.now();
+    // let startTime = performance.now();
     
     for(let i = 0; i < block.data.length; i++) {
         let line = block.data[i];
@@ -1487,15 +1487,15 @@ line types:
     - starts with an identifier
 */
 
-function printAnalysis(a: any) {
-    let outStr = "\n"
+// function printAnalysis(a: any) {
+//     let outStr = "\n"
 
-    for (let i = 0; i < a.length; i += 2) {
-        outStr += TOKEN_TYPE[a[i] as number] + ", " + a[i + 1] + "\n"
-    }
+//     for (let i = 0; i < a.length; i += 2) {
+//         outStr += TOKEN_TYPE[a[i] as number] + ", " + a[i + 1] + "\n"
+//     }
 
-    console.log(outStr)
-}
+//     console.log(outStr)
+// }
 
 // console.clear();
 // console.log(new Block(lexicaldatatoexpression(res)));
@@ -1803,10 +1803,10 @@ class Memory { //fucking
         "String": "writeString"
     } as {[key: string]: keyof Memory}
 
-    private dataTypeToMemorySize = {
-        "Int8": 1,
-        "UInt8": 1,
-    } as {[key: string]: number}
+    // private dataTypeToMemorySize = {
+    //     "Int8": 1,
+    //     "UInt8": 1,
+    // } as {[key: string]: number}
 
     constructor(size: number) {
         this.bytes = new Int8Array(size);
@@ -1898,7 +1898,7 @@ class Memory { //fucking
             return ("0" + Memory.i8tou8(num).toString(16).toUpperCase()).slice(-2)
         }
         
-        let totalStr = "   + " + ".".repeat(16).split("").map((a, i) => format(i)).join(" ")
+        let totalStr = "   + " + ".".repeat(16).split("").map((_, i) => format(i)).join(" ")
 
         for(let y = 0; y < Math.ceil((size + (index % 16)) / 16); y++) {
             let row = index - (index % 16) + y * 16;
@@ -2002,7 +2002,7 @@ class Memory { //fucking
     }
 }
 
-var mem = new Memory(256);
+// var mem = new Memory(256);
 // console.log("a",mem.allocated)
 // console.log("f",mem.freed)
 // console.log("fr",mem.freedReverse)
@@ -2380,7 +2380,7 @@ export class ILInterpreter {
     }
 
     run() {
-        let startTime = performance.now();
+        // let startTime = performance.now();
 
         while (this.callStack.length > 0) {
             // if(this.callStack.length == 0) break;
