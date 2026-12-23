@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["ES2022", "dom"],
+    "module": "es2022"
+  },
+  "include": ["compiler.ts"]
+}
